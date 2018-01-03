@@ -66,7 +66,7 @@ server.Bind(9999).Run().Wait();
 ```
 `builder.UseRpcSession()`启用会话功能。除了通过调用`builder.RegisterRpcProvider<TestServiceA, ITestServiceA>()`在构造容器时暴露服务，还可以在正常注册容器服务后调用`server.Expose<ITestServiceA>()`实现。 
 
-一般情况下都要配置`InstancePerChannel`来让每个客户端对应一个服务的实例。否则没法正常使用会话功能，之后会想一个更好的办法来让所有客户端共享一个服务的实例。
+~~~一般情况下都要配置`InstancePerChannel`来让每个客户端对应一个服务的实例。否则没法正常使用会话功能，之后会想一个更好的办法来让所有客户端共享一个服务的实例。~~~ 除了使用`InstancePerChannel`来让每个客户端对应一个服务的实例。还可以使用`SingleInstance`单例模式，此时通过`RpcServer.Current`获取当前线程对应的会话（若服务内有多线程代码需自行处理）。
 ### 客户端
 客户端也需要服务的接口`ITestServiceA`。
 ```csharp
@@ -82,4 +82,4 @@ using (RpcClient client = new RpcClient())
      Assert.Equal(service.GetName(), name);
 }
 ```
-配置方法与服务端相似，随后通过`Import`方法获取代理类。加下来的用法就与调用本地方法一样了。
+配置方法与服务端相似，随后通过`Import`方法获取代理类。接下来的用法就与调用本地方法一样了。
