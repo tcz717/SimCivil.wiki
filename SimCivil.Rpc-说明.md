@@ -69,7 +69,7 @@ server.Bind(9999).Run().Wait();
 一般情况下都要配置`InstancePerChannel`来让每个客户端对应一个服务的实例。否则没法正常使用会话功能，之后会想一个更好的办法来让所有客户端共享一个服务的实例。
 ### 客户端
 客户端也需要服务的接口`ITestServiceA`。
-```charp
+```csharp
 using (RpcClient client = new RpcClient())
 {
      client.Bind(9999).ConnectAsync().Wait();
